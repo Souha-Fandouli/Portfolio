@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - Souha Fandouli</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <style>
+    /* Police et style global */
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #1a1b26;
+      color: #e0e0e0;
+      overflow-x: hidden;
+    }
+    /* Animations personnalisées */
+    @keyframes slideInGlow {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-slideInGlow {
+      animation: slideInGlow 0.8s ease-out forwards;
+    }
+    @keyframes pulseNeon {
+      0% { box-shadow: 0 0 5px rgba(147, 51, 234, 0.3); }
+      50% { box-shadow: 0 0 20px rgba(147, 51, 234, 0.6); }
+      100% { box-shadow: 0 0 5px rgba(147, 51, 234, 0.3); }
+    }
+    @keyframes rotateSubtle {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    /* Effets de hover */
+    .hover-neon {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .hover-neon:hover {
+      transform: scale(1.04) rotateY(10deg);
+      box-shadow: 0 0 20px rgba(147, 51, 234, 0.4);
+      animation: pulseNeon 1.5s infinite;
+    }
+    .btn-neon {
+      transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .btn-neon:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+    }
+    /* Effet néon pour les titres */
+    .neon-text {
+      text-shadow: 0 0 5px rgba(147, 51, 234, 0.7), 0 0 10px rgba(147, 51, 234, 0.5);
+    }
+    /* Animation de soulignement pour la navigation */
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #9333ea;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+    /* Fond animé subtil */
+    .bg-pattern {
+      background: linear-gradient(45deg, #1a1b26, #2a2b3a);
+      background-size: 200% 200%;
+      animation: gradientFlow 15s ease infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    /* Particules pour la section Accueil */
+    #particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      background: rgba(147, 51, 234, 0.7);
+      border-radius: 50%;
+      animation: float 10s infinite linear;
+    }
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0.8; }
+      50% { opacity: 0.4; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+    /* Animation typewriter */
+    .typewriter {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 0.15em solid #9333ea;
+      animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink-caret {
+      from, to { border-color: transparent; }
+      50% { border-color: #9333ea; }
+    }
+    /* Transition de fond pour les sections */
+    section {
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+    section.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-pattern">
+  <!-- Navigation -->
+  <nav class="bg-gray-900 p-4 sticky top-0 z-50 shadow-[0_0_10px_rgba(147,51,234,0.3)]">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-purple-400 neon-text animate__animated animate__fadeIn">Souha Fandouli</h1>
+      <ul class="flex space-x-8 text-gray-300">
+        <li><a href="#accueil" class="nav-link hover:text-purple-400 transition-colors duration-300">Accueil</a></li>
+        <li><a href="#a-propos" class="nav-link hover:text-purple-400 transition-colors duration-300">À propos</a></li>
+        <li><a href="#etudes" class="nav-link hover:text-purple-400 transition-colors duration-300">Études</a></li>
+        <li><a href="#experiences" class="nav-link hover:text-purple-400 transition-colors duration-300">Expériences</a></li>
+        <li><a href="#competences" class="nav-link hover:text-purple-400 transition-colors duration-300">Compétences</a></li>
+        <li><a href="#projets" class="nav-link hover:text-purple-400 transition-colors duration-300">Projets</a></li>
+        <li><a href="#contact" class="nav-link hover:text-purple-400 transition-colors duration-300">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Accueil -->
+  <section id="accueil" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 to-purple-900 text-white relative overflow-hidden">
+    <div class="container mx-auto text-center z-10 animate__animated animate__fadeIn">
+      <h2 class="text-5xl md:text-6xl font-bold mb-6 neon-text typewriter">Bienvenue sur mon portfolio</h2>
+      <p class="text-xl md:text-2xl mb-8 animate-slideInGlow" style="animation-delay: 0.2s;">Je suis Souha Fandouli, développeuse passionnée par le mobile, l'embarqué et les solutions innovantes.</p>
+      <a href="#contact" class="btn-neon bg-purple-400 text-gray-900 px-8 py-4 rounded-full font-semibold hover:bg-purple-300 animate-slideInGlow" style="animation-delay: 0.4s;">Me contacter</a>
+    </div>
+    <div class="absolute inset-0 bg-[url('https://via.placeholder.com/1920x1080?text=Neon+Tech+Pattern')] opacity-10 animate__animated animate__fadeIn slow"></div>
+    <div id="particles"></div>
+  </section>
+
+  <!-- À propos -->
+  <section id="a-propos" class="py-24 bg-gray-900">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12 text-purple-400 neon-text animate__animated animate__fadeIn">À propos de moi</h2>
+      <div class="flex flex-col md:flex-row items-center gap-12">
+        <img src="unnamed.png" alt="Photo de profil" class="w-80 h-80 rounded-full shadow-[0_0_15px_rgba(147,51,234,0.3)] object-cover animate__animated animate__zoomIn animate__delay-1s hover:animate-[rotateSubtle_10s_linear_infinite]">
+        <div class="text-gray-300">
+          <p class="text-lg mb-6 animate-slideInGlow">Étudiante en 3ème année de Licence en Technologies de l'Informatique à l’ISET Nabeul, je suis spécialisée en systèmes embarqués et développement mobile. J’ai une solide expérience avec des technologies comme Flutter, Firebase, Spring Boot, MongoDB, Grafana et Zabbix.</p>
+          <p class="text-lg animate-slideInGlow" style="animation-delay: 0.2s;">Passionnée par les méthodes agiles (Scrum) et le design d’interfaces, je crée des solutions techniques performantes et intuitives. Mon objectif est de repousser les limites de l’innovation technologique.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Études -->
+  <section id="etudes" class="py-24 bg-gray-800">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12 text-purple-400 neon-text animate__animated animate__fadeIn">Mes études</h2>
+      <div class="grid grid-cols-1 gap-8">
+        <div class="bg-gray-900 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] hover-neon animate__animated animate__fadeInUp">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Licence en Technologies de l'Informatique, Spécialité Systèmes Embarqués et Mobile – ISET Nabeul (2023 - en cours)</h3>
+          <p class="text-gray-300 mb-4">Formation axée sur le développement mobile, les systèmes embarqués et les méthodologies agiles.</p>
+          <p class="text-gray-300">Cours principaux : Programmation mobile (Flutter, Dart, Java), Systèmes embarqués (C, VHDL, Raspberry Pi, Arduino, ESP32), Bases de données (MySQL, MongoDB), Développement web (Spring Boot, Thymeleaf), UI/UX design.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] hover-neon animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Baccalauréat, Section Sciences Expérimentales – Lycée de l'Indépendance (2023)</h3>
+          <p class="text-gray-300">Formation scientifique avec un focus sur les mathématiques, la physique et les sciences naturelles, préparant à une carrière en technologies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expériences -->
+  <section id="experiences" class="py-24 bg-gray-900">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12 text-purple-400 neon-text animate__animated animate__fadeIn">Mes expériences</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-gray-900 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] hover-neon animate__animated animate__fadeInLeft">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Stage de perfectionnement – ISET Nabeul (2025)</h3>
+          <p class="text-gray-300 mb-4">Réalisation d’une application mobile de géolocalisation intérieure (blocs et salles) avec Flutter, Firebase et FlutLab.</p>
+          <p class="text-gray-300 mb-4">Conception d’une interface utilisateur intuitive avec cartes statiques et filtres.</p>
+          <p class="text-gray-300 mb-4">Développement d’une partie administrateur pour la gestion dynamique des salles et bâtiments.</p>
+          <p class="text-gray-300 mb-4">Utilisation de Canva pour la conception des cartes interactives.</p>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] hover-neon animate__animated animate__fadeInRight">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Stage – Accent (2024)</h3>
+          <p class="text-gray-300 mb-4">Création et configuration de dashboards de supervision sous Grafana.</p>
+          <p class="text-gray-300 mb-4">Intégration avec Zabbix pour la collecte et la visualisation des données systèmes.</p>
+          <p class="text-gray-300 mb-4">Mise en place d’indicateurs de suivi de performances et d’alertes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compétences -->
+  <section id="competences" class="py-24 bg-gray-800">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12 text-purple-400 neon-text animate__animated animate__fadeIn">Mes compétences</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] text-center hover-neon animate__animated animate__fadeInUp">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Développement Mobile</h3>
+          <p class="text-gray-300">Flutter, Dart, Android (Java), Firebase, FlutLab</p>
+        </div>
+        <div class="bg-gray-800 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] text-center hover-neon animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Systèmes Embarqués & IoT</h3>
+          <p class="text-gray-300">Raspberry Pi, Arduino, ESP32, Embedded C, VHDL</p>
+        </div>
+        <div class="bg-gray-800 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] text-center hover-neon animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Backend, Web & Outils</h3>
+          <p class="text-gray-300">Spring Boot, MongoDB, MySQL, Thymeleaf, HTML5, CSS, Grafana, Zabbix, Canva, UI/UX</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projets -->
+  <section id="projets" class="py-24 bg-gray-900">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12 text-purple-400 neon-text animate__animated animate__fadeIn">Mes projets</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-gray-900 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] hover-neon animate__animated animate__fadeInLeft">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Smart Glasses</h3>
+          <p class="text-gray-300 mb-4">Conception d’un prototype de lunettes intelligentes pour assister la navigation et l’interaction.</p>
+          <a href="#" class="text-purple-400 hover:underline font-medium">Voir plus</a>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] hover-neon animate__animated animate__fadeInRight">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Application web de gestion des tâches</h3>
+          <p class="text-gray-300 mb-4">Réalisée avec Spring Boot, Thymeleaf et MySQL (entités, contrôleurs, validation des saisies).</p>
+          <a href="#" class="text-purple-400 hover:underline font-medium">Voir plus</a>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] hover-neon animate__animated animate__fadeInLeft">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Interfaces web dynamiques</h3>
+          <p class="text-gray-300 mb-4">Développement d’outils interactifs pour la gestion de projets étudiants.</p>
+          <a href="#" class="text-purple-400 hover:underline font-medium">Voir plus</a>
+        </div>
+        <div class="bg-gray-900 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] hover-neon animate__animated animate__fadeInRight">
+          <h3 class="text-2xl font-semibold mb-4 text-purple-400">Application mobile Recipe AI</h3>
+          <p class="text-gray-300 mb-4">Développement d’une application de recettes connectée à une IA, permettant de générer des idées de plats personnalisés.</p>
+          <a href="https://github.com/Souha-Fandouli/recipe_ai" class="text-purple-400 hover:underline font-medium">Voir sur GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 bg-gray-800">
+    <div class="container mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12 text-purple-400 neon-text animate__animated animate__fadeIn">Me contacter</h2>
+      <div class="max-w-lg mx-auto bg-gray-800 p-8 rounded-xl shadow-[0_0_10px_rgba(147,51,234,0.2)] animate__animated animate__fadeInUp">
+        <p class="text-lg mb-6 text-center text-gray-300">Discutons de vos projets ou opportunités !</p>
+        <input type="text" placeholder="Votre nom" class="w-full p-4 mb-4 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-purple-400 text-gray-100 transition-colors animate__animated animate__fadeIn" style="animation-delay: 0.2s;">
+        <input type="email" placeholder="Votre email" class="w-full p-4 mb-4 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-purple-400 text-gray-100 transition-colors animate__animated animate__fadeIn" style="animation-delay: 0.3s;">
+        <textarea placeholder="Votre message" class="w-full p-4 mb-4 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-purple-400 text-gray-100 transition-colors animate__animated animate__fadeIn" rows="4" style="animation-delay: 0.4s;"></textarea>
+        <button class="btn-neon bg-purple-400 text-gray-900 px-6 py-3 rounded-lg w-full hover:bg-purple-300 transition-colors animate__animated animate__fadeIn" style="animation-delay: 0.5s;">Envoyer</button>
+      </div>
+      <p class="text-center mt-8 text-gray-300">Email : souha.fandouli@example.com | Téléphone : +123 456 789</p>
+      <div class="flex justify-center space-x-4 mt-4">
+        <a href="https://github.com/Souha-Fandouli" class="text-purple-400 hover:underline font-medium animate__animated animate__fadeIn" style="animation-delay: 0.6s;">GitHub</a>
+        <a href="https://www.linkedin.com/in/souha-fandouli/" class="text-purple-400 hover:underline font-medium animate__animated animate__fadeIn" style="animation-delay: 0.7s;">LinkedIn</a>
+        <a href="path/to/your/cv.pdf" class="text-purple-400 hover:underline font-medium animate__animated animate__fadeIn" style="animation-delay: 0.8s;">Télécharger mon CV</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 p-6 text-center">
+    <p>&copy; 2025 Souha Fandouli. Tous droits réservés.</p>
+  </footer>
+
+  <script>
+    // Smooth scrolling pour la navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Trigger animations on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate__animated', 'visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('section, [class*="animate__"]').forEach(el => observer.observe(el));
+    document.querySelectorAll('.animate-slideInGlow').forEach(el => observer.observe(el));
+
+    // Particules pour la section Accueil
+    const particleContainer = document.getElementById('particles');
+    function createParticle() {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.width = `${Math.random() * 5 + 2}px`;
+      particle.style.height = particle.style.width;
+      particle.style.left = `${Math.random() * 100}vw`;
+      particle.style.top = `${Math.random() * 100}vh`;
+      particle.style.animationDuration = `${Math.random() * 5 + 5}s`;
+      particleContainer.appendChild(particle);
+      setTimeout(() => particle.remove(), 10000);
+    }
+    setInterval(createParticle, 200);
+  </script>
+</body>
+</html>
